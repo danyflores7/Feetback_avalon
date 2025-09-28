@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurar Partida - Avalon</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Componente de Configuración para el Moderador -->
+        <section id="setup-container" class="setup-container">
+            <h1>Configurar Nueva Partida</h1>
+            <p class="subtitle">Eres el moderador de esta partida</p>
+            
+            <div class="form-group">
+                <label for="playerCount">Número de Jugadores:</label>
+                <input type="number" id="playerCount" min="5" max="10" value="5">
+            </div>
+            
+            <div id="player-names-container" class="player-names-container">
+                <!-- Los campos de nombres se generarán aquí dinámicamente -->
+            </div>
+            
+            <button id="createGameBtn" class="btn btn-primary">Crear Partida</button>
+            <button id="backBtn" class="btn btn-secondary">Volver</button>
+            
+            <div id="error-message" class="error-message" style="display: none;"></div>
+            <div id="loading-message" class="loading-message" style="display: none;">
+                <div class="spinner"></div>
+                <span>Creando partida...</span>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="setup.js"></script>
+</body>
+</html>

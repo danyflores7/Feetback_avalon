@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partida de Avalon</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header de la partida -->
+        <section id="game-header" class="game-header">
+            <h1>Partida de Avalon</h1>
+            <div class="game-info">
+                <div class="game-code-container">
+                    <span class="game-code-label">Código de Partida:</span>
+                    <span id="game-code-display" class="game-code">-----</span>
+                </div>
+                <div class="role-indicator">
+                    <span id="role-display" class="role-badge">Cargando...</span>
+                </div>
+                <div class="connection-status">
+                    <span id="connection-status" class="status-indicator">🔴 Desconectado</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mensaje de información para jugadores -->
+        <section id="player-info-message" class="info-message" style="display: none;">
+            <h3>📱 Modo Espectador</h3>
+            <p>Estás viendo la partida en tiempo real. Solo el moderador puede realizar acciones.</p>
+        </section>
+
+        <!-- Mensaje de moderador desconectado -->
+        <section id="moderator-disconnected-message" class="warning-message" style="display: none;">
+            <h3>⚠️ Moderador Desconectado</h3>
+            <p>El moderador se ha desconectado. La partida está en pausa hasta que regrese.</p>
+        </section>
+
+        <!-- Tabla de Leyenda de Jugadores -->
+        <section id="player-key-section" class="player-key-section">
+            <h3>Leyenda de Jugadores</h3>
+            <table id="player-key-table" class="player-key-table">
+                <thead>
+                    <tr>
+                        <th>Color</th>
+                        <th>Jugador</th>
+                    </tr>
+                </thead>
+                <tbody id="player-key-body">
+                    <!-- Se llenará dinámicamente -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Componente de Entrada de Misión (visible solo para moderador) -->
+        <section id="mission-input-form" class="mission-input-form">
+            <h2 id="mission-header">Misión 1 - Propuesta 1</h2>
+            
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="leaderSelect">Líder:</label>
+                    <select id="leaderSelect">
+                        <!-- Se poblará con los nombres de los jugadores -->
+                    </select>
+                </div>
+
+                <fieldset class="team-selection">
+                    <legend>Equipo Propuesto</legend>
+                    <div id="team-checkboxes" class="checkbox-group">
+                        <!-- Se generarán checkboxes para cada jugador -->
+                    </div>
+                </fieldset>
+
+                <div class="voting-section">
+                    <fieldset class="voting-for">
+                        <legend>Votos a Favor (✅)</legend>
+                        <div id="votes-for-checkboxes" class="checkbox-group">
+                            <!-- Se generarán checkboxes para cada jugador -->
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="voting-against">
+                        <legend>Votos en Contra (❌)</legend>
+                        <div id="votes-against-checkboxes" class="checkbox-group">
+                            <!-- Se generarán checkboxes para cada jugador -->
+                        </div>
+                    </fieldset>
+                </div>
+
+                <button id="logMissionBtn" class="btn btn-primary">Registrar Propuesta</button>
+            </div>
+        </section>
+
+        <!-- Componente de Tabla Maestra -->
+        <section id="master-log-section" class="master-log-section">
+            <h3>Historial de Misiones</h3>
+            <div class="table-container">
+                <table id="master-log-table" class="master-log-table">
+                    <thead>
+                        <tr>
+                            <th>Misión</th>
+                            <th>Líder</th>
+                            <th>Equipo Propuesto</th>
+                            <th>Votos a Favor</th>
+                            <th>Votos en Contra</th>
+                            <th>Resultado Votación</th>
+                            <th>Resultado Misión</th>
+                        </tr>
+                    </thead>
+                    <tbody id="missionLogBody">
+                        <!-- Se llenará dinámicamente con las propuestas -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal para Resultado de Misión -->
+    <div id="mission-outcome-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h3>Resultado de la Misión</h3>
+            <div class="form-group">
+                <label for="successVotes">Votos de Éxito (🏆):</label>
+                <input type="number" id="successVotes" min="0" value="0">
+            </div>
+            <div class="form-group">
+                <label for="failVotes">Votos de Fallo (💣):</label>
+                <input type="number" id="failVotes" min="0" value="0">
+            </div>
+            <div class="modal-buttons">
+                <button id="confirmResultBtn" class="btn btn-primary">Confirmar Resultado</button>
+                <button id="cancelResultBtn" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <span>Conectando con la partida...</span>
+        </div>
+    </div>
+
+    <!-- Error overlay -->
+    <div id="error-overlay" class="error-overlay" style="display: none;">
+        <div class="error-content">
+            <h3>❌ Error de Conexión</h3>
+            <p id="error-message">Ha ocurrido un error al conectar con la partida.</p>
+            <button id="retry-btn" class="btn btn-primary">Reintentar</button>
+            <button id="back-home-btn" class="btn btn-secondary">Volver al Inicio</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

@@ -8,20 +8,34 @@
 </head>
 <body>
     <div class="container">
-        <!-- Componente de Configuración Inicial -->
-        <section id="setup-container" class="setup-container">
+        <!-- Página de Inicio - Opciones de Partida -->
+        <section id="home-container" class="home-container">
             <h1>Tablero de Registro de Avalon</h1>
+            <p class="subtitle">Aplicación multi-usuario en tiempo real</p>
             
-            <div class="form-group">
-                <label for="playerCount">Número de Jugadores:</label>
-                <input type="number" id="playerCount" min="5" max="10" value="5">
+            <div class="options-container">
+                <div class="option-card moderator-card">
+                    <h2>🎯 Crear Nueva Partida</h2>
+                    <p>Eres el moderador y controlarás la partida</p>
+                    <button id="createGameBtn" class="btn btn-primary">Crear Partida</button>
+                </div>
+                
+                <div class="option-card player-card">
+                    <h2>👥 Unirse a una Partida</h2>
+                    <p>Introduce el código que te proporcionó el moderador</p>
+                    <div class="form-group">
+                        <label for="gameCodeInput">Código de Partida:</label>
+                        <input type="text" id="gameCodeInput" placeholder="Ej: A4B1X" maxlength="5" style="text-transform: uppercase;">
+                    </div>
+                    <button id="joinGameBtn" class="btn btn-secondary">Unirse a Partida</button>
+                </div>
             </div>
             
-            <div id="player-names-container" class="player-names-container">
-                <!-- Los campos de nombres se generarán aquí dinámicamente -->
+            <div id="error-message" class="error-message" style="display: none;"></div>
+            <div id="loading-message" class="loading-message" style="display: none;">
+                <div class="spinner"></div>
+                <span>Conectando...</span>
             </div>
-            
-            <button id="startGameBtn" class="btn btn-primary">Iniciar Juego</button>
         </section>
 
         <!-- Tabla de Leyenda de Jugadores (oculta inicialmente) -->
@@ -122,6 +136,7 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="home.js"></script>
 </body>
 </html>
